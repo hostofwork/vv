@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Qatari Luxury Color Palette */
+    --background: 45 38% 91%; /* Sand White */
+    --foreground: 207 95% 16%; /* Deep Navy */
+
+    --card: 0 0% 100%;
+    --card-foreground: 207 95% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 95% 16%;
+
+    --primary: 207 95% 16%; /* Deep Navy */
+    --primary-foreground: 45 38% 91%;
+
+    --secondary: 39 44% 59%; /* Gold Accent */
+    --secondary-foreground: 207 95% 16%;
+
+    --muted: 45 25% 85%;
+    --muted-foreground: 207 40% 35%;
+
+    --accent: 348 57% 44%; /* Crimson */
+    --accent-foreground: 45 38% 91%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 45 25% 80%;
+    --input: 45 25% 85%;
+    --ring: 39 44% 59%;
+
+    --radius: 0.75rem;
+
+    /* Luxury Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(207 95% 16%) 0%, hsl(207 75% 25%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(39 44% 59%) 0%, hsl(39 60% 70%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(207 95% 16%) 0%, hsl(207 75% 25%) 50%, hsl(39 44% 59%) 100%);
+    --gradient-overlay: linear-gradient(180deg, rgba(4, 45, 79, 0.9) 0%, rgba(4, 45, 79, 0.7) 100%);
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(207 95% 16% / 0.25);
+    --shadow-gold: 0 8px 30px -8px hsl(39 44% 59% / 0.4);
+    --shadow-lift: 0 20px 60px -15px hsl(207 95% 16% / 0.35);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 207 95% 10%;
+    --foreground: 45 38% 91%;
+
+    --card: 207 90% 12%;
+    --card-foreground: 45 38% 91%;
+
+    --popover: 207 90% 12%;
+    --popover-foreground: 45 38% 91%;
+
+    --primary: 39 44% 59%;
+    --primary-foreground: 207 95% 16%;
+
+    --secondary: 207 75% 20%;
+    --secondary-foreground: 45 38% 91%;
+
+    --muted: 207 60% 18%;
+    --muted-foreground: 45 30% 70%;
+
+    --accent: 348 57% 44%;
+    --accent-foreground: 45 38% 91%;
+
+    --border: 207 60% 20%;
+    --input: 207 60% 18%;
+    --ring: 39 44% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    direction: rtl;
+  }
+
+  [dir="ltr"] {
+    direction: ltr;
+  }
+
+  /* Islamic Geometric Pattern Background */
+  .pattern-bg {
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 35px, hsl(39 44% 59% / 0.03) 35px, hsl(39 44% 59% / 0.03) 70px),
+      repeating-linear-gradient(-45deg, transparent, transparent 35px, hsl(207 95% 16% / 0.02) 35px, hsl(207 95% 16% / 0.02) 70px);
+  }
+
+  /* Elegant Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  .hover-gold {
+    @apply transition-all duration-300 hover:shadow-[0_8px_30px_-8px_hsl(39_44%_59%/0.4)];
+  }
+
+  /* Smooth Animations */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.6s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.6s ease-out;
+  }
+
+  /* Gold Shimmer Effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(39 44% 59% / 0) 0%,
+      hsl(39 44% 59% / 0.3) 50%,
+      hsl(39 44% 59% / 0) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 3s infinite;
+  }
+}
